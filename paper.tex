@@ -1,0 +1,1475 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=30mm,right=30mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Point transversals and covers of tetrahedra},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.10}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-five-points}{\texttt{github.com/Javilop/erdos-719-five-points}}}
+\newcommand{\hd}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Point transversals and covers of tetrahedra}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 20 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\del}{\mathbin{\backslash}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\key}[1]{\texttt{#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+{\fontsize{23}{28}\selectfont\bfseries\color{ink}
+Point transversals and covers\\of tetrahedra\par}
+\medskip
+{\large Javi Lopez}\hfill 20 December 2026\par
+\medskip
+\hd{Abstract}
+A tetrahedron in a triple system is a set of four points on which all
+four triples are present. Write $m$ for the largest number of tetrahedra
+that can be chosen without repeating a triple. We prove that $3m$ triples
+suffice to meet every tetrahedron under either of two hypotheses.
+First, five points meet all the tetrahedra. Second, four points meet all
+but a family of tetrahedra in which no triple is repeated. Neither
+hypothesis bounds $m$ or the number of points.
+
+The first assertion follows from a reduction for arbitrary families of
+triples. It uses two successive choices of distinct representatives, a
+random permutation of five edge colours and an integer certificate for
+the resulting local inequalities. The second uses a cut in an intersection
+graph. The two criteria are incomparable even above the Turán number.
+Both give partial results on the Erdős--Sauer decomposition problem.
+
+\hd{Code and proofs}
+The source of the article, the integer certificate, two implementations
+of the finite checks and the instructions for running them are at\par\nobreak
+\repo.
+
+\section{The covering problem}\label{intro}
+All families are finite and have no repeated members. For a family of
+$k$-sets, a \emph{face} has size $k-1$. Two distinct members touch if
+they share a face. A packing consists of members no two of which touch.
+A cover consists of faces such that each member contains at least one.
+We write $\nu$ for the maximum packing size and $\tau$ for the minimum
+cover size. A \emph{point transversal} is a set of individual points
+meeting every member. Thus, for triples, the numbers $\nu$ and $\tau$
+refer to pairs, whereas point transversals refer to vertices.
+
+For an $r$-uniform hypergraph $\HH$ on $n$ points, let $\F$ consist of
+the $(r+1)$-sets all of whose $r$-faces are present. We call them
+simplices. Taking a maximum packing of simplices and using single edges
+for the remaining members of $\HH$ takes $|\HH|-r\nu(\F)$ pieces.
+Removing a cover of $\F$ leaves a simplex-free $r$-graph. Consequently
+\[
+  \tau(\F)\le r\nu(\F)
+  \quad\Longrightarrow\quad
+  |\HH|-r\nu(\F)\le\ex_r(n,K_{r+1}^{(r)}).
+\]
+The right-hand inequality suffices for
+\href{https://www.erdosproblems.com/719}{Erdős problem 719}. In rank
+three the left-hand inequality is the four-set case of a conjecture
+of Aharoni and Zerbib~\cite{az}. We obtain sufficient conditions for it.
+The bound $3\nu$ is attained on the five four-sets of a five-point set.
+Any two touch, and each triple lies in just two of them. Three triples
+suffice, for instance by taking the complements of three pairs whose union
+is the five-point set.
+
+\begin{theorem}\label{five:main}
+Let $T$ be a nonempty family of triples with a point transversal of size
+at most five. There is a nonempty packing $M$ in $T$ such that at most
+$2|M|$ pairs cover all triples of $T\del M$ touching $M$.
+\end{theorem}
+
+We call this a \emph{reduction}. It need not cover $M$ itself. Iterating
+it on the untouched triples gives a packing $P$ with
+$\tau(T\del P)\le 2|P|$. The packing need not be prescribed.
+
+\begin{corollary}\label{five:hered}
+Let $\F$ be any family of four-sets. A residue is obtained by specifying
+a collection of triples, possibly empty, and deleting every member
+containing at least one of them. Suppose that every nonempty residue
+has a point $y$ in some member such that the link at $y$ has a point
+transversal of size at most five. Then $\tau(\F)\le3\nu(\F)$.
+\end{corollary}
+\begin{proof}
+The link consists of the triples obtained by dropping $y$ from the
+members containing it. Apply Theorem~\ref{five:main}. Pay for its
+pairs with $y$ adjoined, and also pay for the $|M|$ triples in $M$.
+This covers the four-sets $y\cup t$ for $t\in M$ and all their neighbours.
+In fact, any contact not using $y$ uses the whole opposite triple $t$.
+Deleting all members hit by the purchases leaves a residue whose
+packing number has fallen by at least $|M|$, since we can adjoin the
+$|M|$ selected members to any packing there. Now use induction.
+\end{proof}
+
+\begin{corollary}\label{five:lift}
+For any family $\F$ of $k$-sets, $k\ge4$, a point transversal of size at
+most five implies $\tau(\F)\le(k-1)\nu(\F)$. The corresponding
+decomposition inequality holds for $r\ge3$ whenever five points meet
+all simplices.
+\end{corollary}
+\begin{proof}
+Let $X$ be the transversal. For $k=4$ use any active point outside $X$
+in Corollary~\ref{five:hered}. If there is none, the link of any active
+point uses at most four points. For $k>4$, pick an active exterior point
+$y$ and use the assertion for $k-1$ on its link. A link cover lifted by
+$y$ costs at most $(k-2)p$ where $p$ is the packing number in that link.
+Also take the $p$ opposite faces from a maximum packing in the link,
+and proceed by the same deletion argument. When there is no exterior
+point, the nonempty family consists of one member. The simplex application
+uses $k=r+1$.
+\end{proof}
+
+Our second result, Theorem~\ref{four:main}, allows the tetrahedra missed by
+four points to form a packing. It uses the assumption that the family
+contains \emph{all} tetrahedra of a triple system. Its proof is in
+Section~\ref{four:start}. Corollary~\ref{four:example} shows that the
+hypothesis of Corollary~\ref{five:hered} can fail there even at the first
+step.
+
+For the converse separation take a tetrahedron-free triple system of
+maximum size on $w\ge 10$ points and add five points and all triples
+meeting them. This is strictly above the Turán number on $w+5$ points,
+since restriction to a uniformly random $w$-subset bounds the new Turán
+density by the old one. Five points meet all tetrahedra. If four points
+are dropped and two new ones survive, the two new points together with
+any two surviving old points give a tetrahedron. Two such tetrahedra
+can share a triple. If just one new point survives, all old points
+survive. Two old triples share a pair, since the extremal system has at
+least $\binom{w-1}{2}$ members from the example of all triples through a
+point, more than $\binom w2/3$. Adjoining the surviving new point again
+gives two tetrahedra sharing a triple.
+
+\hd{Inputs}
+Two earlier computer-assisted bounds for arbitrary triple families are
+used in both proofs. For packing number $p\le9$ there is a pair cover
+of size at most $2p$~\cite[Theorem 1]{nine}. For $p=10$ some maximum
+packing leaves a family with a pair cover of size at most
+$2p$~\cite[Theorem 1]{ten}. The two results have different conclusions.
+We use the first to pay for small residues, and both to exclude a small
+packing number at the start. The earlier finite certificates are separate
+from the computations in this article.
+
+\section{Reductions in a triple family}\label{five:reductions}
+
+Assume $T$ contradicts Theorem~\ref{five:main}. Enlarge the transversal
+$X$ to five by adjoining unused points if necessary. Write $p=\nu(T)$.
+For every maximum packing $P$,
+\begin{equation}\label{five:contra}
+  \tau(T)\ge \tau(T\del P)\ge 2p+1,\qquad p\ge11.
+\end{equation}
+Indeed, every other triple touches $P$, so the inequalities follow by
+failure of a reduction and the two inputs just stated.
+
+\subsection{Two successive packings}
+The \emph{closed neighbourhood} of a packing consists of the packing
+and every member that touches it. For a nonempty packing of size $m$
+in $T$, covering its closed neighbourhood at cost $2m$ already gives a
+contradiction. We also use the following test.
+
+\begin{lemma}\label{five:two}
+If $m\ge p-10$ and the closed neighbourhood of a packing $M$ of size
+$m$ has a cover of size at most $2m+2$, then $M$ extends to a maximum
+packing $P$ of $T$. For any such extension there is no packing of
+$j\ge p-9$ triples in $T\del P$ whose closed neighbourhood there can
+be covered by $2j$ pairs.
+\end{lemma}
+\begin{proof}
+If extension fails, the untouched residue packs at most $p-m-1\le9$,
+hence costs at most $2(p-m-1)$. Together with $2m+2$ this covers $T$
+at cost $2p$. For the second assertion, remove the proposed closed
+neighbourhood in $T\del P$. The remainder packs at most $p-j\le9$ and
+therefore costs at most $2(p-j)$, contradicting~\eqref{five:contra}.
+The second packing may touch the first.
+\end{proof}
+
+\subsection{Lists on a graph}
+Call the points of $X$ colours and all other points exterior. On the
+exterior points form the simple graph $D$ with one edge $zw$ for each
+nonempty list
+\[
+ L_{zw}=\{i\in X:\{z,w,i\}\in T\}.
+\]
+Write $e=|E(D)|$. Buying all $e$ pairs and all ten pairs in $X$ gives
+\begin{equation}\label{five:e}
+  2p-e\le9.
+\end{equation}
+A \emph{star} $S$ at a vertex $z$ of positive degree $d$ in $D$ consists
+of the $d$ lists there, one per slot, with repetitions retained. Write
+$B$ for the colours $i$ for which $zi$ is in some triple of $T$, $b=|B|$
+and $a_i$ for the number of slots containing $i$. The graph link $G$ at
+$z$ has vertices $B$ and the $d$ exterior neighbours, the latter
+independent with these slots as their neighbourhoods. Write $Q=G[B]$.
+
+No nonempty matching $J$ in $G$ admits a set of $|J|$ vertices meeting
+every edge outside $J$ incident to an endpoint of $J$. Otherwise use
+the matched edges as pairs and also buy the indicated vertices with
+$z$ adjoined. This covers the closed neighbourhood of the lifted
+matching for $2|J|$ pairs. It follows that every nonempty independent
+set has more neighbours than members. Indeed, a smallest violating
+independent set has a matching onto its neighbourhood by Hall's
+theorem. The neighbourhood itself then pays for that matching.
+There are no isolated vertices in $G$.
+
+Consequently any nonempty collection of slots has union strictly larger
+than its size. In particular every list has length at least two and
+$d<b\le5$. Call $S$ tight if $b=d+1$. Then the lists have union $B$ and
+each $a_i$ for $i\in B$ is at least two. Otherwise assign the unique
+occurrence of $i$ to its slot, and find distinct representatives of
+the others avoiding $i$ by the strict inequality on unions. All edges
+apart from the matched ones meet $B\del\{i\}$, giving a forbidden
+payment. On tight stars call a colour \emph{soft} for $a_i=2$ and
+\emph{medium} for $2\le a_i\le3$. A soft star is a tight star with
+a soft colour.
+
+
+\subsection{Single-star tests}\label{five:small}
+
+The finite tests here and in the next sections are parts of the
+proof. We describe the loops and their predicates to specify them
+independently of either implementation.
+
+For $1\le d\le3$, use all multisets of $d$ lists of size at least two
+satisfying the strict union inequalities, up to permutations of the
+five colours. For each, add each of the $2^{10}$ possible graphs on
+the five colours and discard isolated colours. Reject the resulting
+graph $G$ if it admits the forbidden matching payment above. For
+$d=4$, retain every multiset satisfying the strict union inequalities
+and the five lower bounds $a_i\ge2$. Here one can ignore $Q$.
+
+The following additional test on a retained graph with $d\le3$ will
+be used with $k=3,4$.
+\begin{enumerate}
+\item Choose a matching $M$ maximal in $G$, of size at least $k-1$,
+such that $G\del M$ has a vertex cover of size at most $|M|+2$.
+Only the matching edges are deleted.
+\item In $G\del M$ choose a matching $N$ of size at least $k$ such
+that at most $|N|$ vertices meet all remaining edges outside $N$
+incident with $N$.
+\end{enumerate}
+Success implies $p\ge10+k$. Indeed, if $p\le9+k$, lift $M$ at $z$.
+Pay for the opposite edges of $M$ and the indicated vertices with $z$
+adjoined. The first part of Lemma~\ref{five:two} applies. By maximality
+in $G$, the maximum packing extending this choice removes precisely
+the matching edges $M$ in the link at $z$. The lift of $N$ and the
+second vertex payment now contradict the second part of the lemma.
+
+The following are the outputs needed from the single-star tests.
+\begin{enumerate}
+\item For $d\le3$ we have $b\ge4$ with just one exception, $d=2,b=3$
+and both lists equal to $B$. For $d=3$ each colour in $B$ occurs in at
+least two lists. A slot of length two cannot occur at degree one.
+Two intersecting slots of length two require $d=4$.
+\item For $d=3,b=5$ with at least one list shorter than five, the
+additional test succeeds for $k=4$, hence $p\ge14$.
+\item For $b\ge d+2$, either the test succeeds for $k=3$ or every
+$d$-subset of $X$ leaves an edge of $Q$ entirely outside that subset.
+Thus if $p\le12$ and any star is not tight, any packing built solely
+from one-colour triples can be enlarged by one two-colour triple.
+At most $d$ colours are used at that vertex.
+\item At a non-tight star with a slot of length two, give the $d$ slots
+distinct colours by permuting all five names. Keep the assignments
+that are in their lists. In at least 60 of the 120 permutations,
+\emph{every} proper filling from the lists of \emph{any subset} of the
+failed slots leaves an edge of $Q$ on unused colours.
+\end{enumerate}
+For item 4, start the set of occupied colour masks with just the mask
+of retained assignments. For each failed slot, keep every old mask and
+also insert each mask obtained by adding one unused colour of that
+slot. Check the edge condition on every mask left after the last slot.
+There are 102\,400 graphs to test for $1\le d\le3$, of which 6\,017
+survive the forbidden matching test. Recording only the lists up to
+permutations and $b$, and including degree four, gives 175 profiles.
+
+\section{Two stars and their common neighbours}\label{five:roots}
+Take one or two distinct vertices of $D$ with tight stars and call
+them roots. Denote their number by $h_0$, the number of edges between
+them by $c\in\{0,1\}$, and the total number of distinct incident edges
+by $t$. Assign to each incident edge one colour in its list. Use a
+proper assignment on this set of edges, also at a non-root common
+neighbour. The common edge of adjacent roots is assigned only once.
+Such an assignment gives a packing of $t$ triples.
+
+For each of the $t-c$ edges from a root to a non-root, pay for the pair
+formed by that non-root and the assigned colour. At each root also buy
+its pairs with all its active colours. This costs
+\[
+  t-c+\sum_{\text{roots}} b=t-c+(t+c)+h_0=2t+h_0.
+\]
+Every triple through a root is covered. A contact away from both roots
+uses one of the purchased opposite pairs. No other triple through a
+root can join this packing. Indeed every exterior slot at that root
+has been used, and only one of its active colours is unused.
+
+\hd{Saving one purchase at each root}
+Omit the pair with one active colour at each root. At an edge to a
+non-root, each occurrence of that omitted colour must be paid for by
+the chosen colour on this edge or on the edge from the other root to
+the same non-root. Two roots may not omit the same colour in their
+common list. These conditions suffice, since a two-colour triple at a
+root retains at least one payment. Success contradicts the one-step
+bound on a closed neighbourhood at cost $2t$.
+
+\hd{Two assignments}
+First make an assignment without omissions, and then one with omissions,
+changing colour on each incident edge. In the second assignment the
+colour chosen first on an edge can be ignored there because that triple
+was removed. In particular equal omissions on the common list are allowed
+if the omitted colour was the first choice on that edge. Any shared
+opposite-pair payment must come from the second assignment. Success
+contradicts $p\le9+t$ by Lemma~\ref{five:two}. Indeed the first payment
+is at most $2t+2$. No further triple at the roots disappears upon
+extension to the maximum packing. The second payment is at most $2t$,
+and its packing is present in the residue.
+
+\subsection{The witness for a failed assignment}
+
+A vertex $v$ witnesses a pair of distinct roots $z,w$ when $vz,vw$
+have intersecting lists of length two. The lists are distinct by strict
+expansion. The vertex $v$ is a soft star of degree four and can witness
+at most one pair. To see this, use item 1 of Section~\ref{five:small}.
+The two lists have union of size three. The two missing colours must
+each occur in both other slots, so they are soft. A third list of
+length two must consist of those two missing colours. Both remaining
+lists cannot be this pair by strict expansion. In particular every
+list of length at least three at $v$ contains the two soft colours.
+
+The assignment tests give the following four implications.
+\begin{enumerate}
+\item If two tight stars share a list of length at least three, this list
+cannot contain distinct colours soft at opposite ends.
+\item A soft star at degree $d$ forces $p\ge10+d$.
+\item Suppose two soft stars have degrees $d_1,d_2\ge3$ and
+$p\le9+d_1+d_2-c$. Then both degrees are four. The pair has at least
+one witness if adjacent and at least two if nonadjacent.
+\item Suppose two adjacent tight stars have degrees $d_1,d_2\ge3$ and
+$p\le8+d_1+d_2$. If the common list has length at least four and
+contains distinct colours medium at opposite ends, the pair has a
+witness and at least one root is soft of degree four.
+\end{enumerate}
+
+Here is the finite verification. In one star enumerate all injections
+of its slots into the colours and retain just those respecting every
+list. For item 2, test two assignments on each of the 126 soft profiles.
+For nonadjacent roots, item 3 requires the degree pairs $(3,3),(3,4)$
+and $(4,4)$. Choose the first soft star up to colour and slot permutations.
+For the second use all ordered lists in all colour names. When the roots
+have equal degree one program also orders the two isomorphism types.
+The other tests both orders. For adjacent roots fix the common list
+to be the first $\ell$ colours and place it in slot zero. Order the roots
+by nondecreasing degree. Canonicalize the first star under permutations
+preserving this list and permutations of the other slots. Take the second
+star in every order and labelling with the prescribed common list.
+
+Align the external slots in these orders. The common neighbours occupy
+some subset of the aligned slots, since all orders of the second star
+are present. Strict expansion at a common neighbour requires that its
+two lists have union of size at least three. In item 1 try a single
+assignment with omissions for every allowed subset, using both
+opposite-pair payments at a common neighbour. Success disposes of a
+pair before items 3 and 4 are needed.
+
+For the other pairs in items 3 and 4, first try two assignments
+with distinct choices in each round even at aligned slots representing
+different neighbours. For this test use only payments from the same
+root. Success suffices for every identification of the aligned slots.
+On failure, enumerate the actual subsets as in item 1, now trying
+both assignments and all permitted omissions. Slots whose two lists
+are disjoint need not be identified, since identification changes
+neither conflicts nor available payments, and creates no witness.
+Whenever the full test fails, count the identified slots with
+intersecting lists of length two and check the degree and witness
+conclusions. This covers all pairs without any assumption about the
+graph away from the roots.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$\ell$ & One assignment & Two assignments & Subsets on fallback\\
+\midrule
+2 & 0 & 245\,808 & 17\,000\\
+3 & 2\,447\,612 & 282\,008 & 1\,740\\
+4 & 4\,290\,530 & 321\,958 & 226\\
+5 & 3\,616\,289 & 192\,705 & 286\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table counts adjacent tests. The one-assignment column counts
+subsets and the two-assignment column counts ordered configurations
+after symmetry reduction, before expanding the subsets on failure.
+
+\subsection{Consequences}
+Let $s$ count the soft stars of degree four.
+For $p\le16$, item 3 applies to every pair of them. The number of
+witnesses needed is at least $\binom s2$ plus the number of nonedges
+among them. At most $s$ are available, each witnessing at most one
+pair. Thus $s\le3$. Two alone are impossible since their pair needs
+a third. At three they form a triangle in which each vertex witnesses
+the other two. Moreover, any pair with a witness and a soft root of
+degree four must be in this triangle. Indeed it requires $s\ge2$, and
+all three witnesses are then used up by the triangle.
+
+For $p=17$, item 3 applies to every nonedge among the $s$. They have
+at most $2s$ edges and at most $s/2$ nonedges. Thus $s\le6$. Equality
+would force each of the six to witness a pair, with all four neighbours
+among the six. A witness has a list of length at least three containing
+two soft colours. This list would be shared by two witnesses, contrary
+to item 1. Hence $s\le5$.
+
+For $p\le14$ there is at most one soft star of degree three by item 3.
+For $p=15$, any two such stars must be adjacent, hence at most four
+exist. For $p\le15$ a soft star of degree three and one of degree four
+cannot coexist. Item 4 can never have its concluding configuration
+under its hypotheses. Indeed $p\le16$, and the witness and the soft
+root of degree four would force the pair into the triangle above.
+Their common list would then have length two.
+
+One last improvement to~\eqref{five:e} will be useful. Suppose $p=11$
+and all stars are tight. None is soft by item 2. Thus each has degree
+three with three copies of a four-colour list, or degree four with all
+multiplicities at least three. Across a slot from a degree-three star,
+the neighbour has no medium colour on the common list by item 4 and its
+consequence. It must have degree four, with all four common colours on
+every slot and the fifth on the other three slots. Such a neighbour
+has only one slot of length four. If $u,v$ count the degrees three and
+four, then $3u\le v$. This is incompatible with $3u+4v=26$, so $e\ge14$.
+
+\section{A packing estimate on the exterior graph}\label{five:packing}
+
+Give $D$ a proper five-edge-colouring by Vizing's theorem~\cite{viz}
+and uniformly permute the five colour names, including any unused
+ones. In the first round keep each edge whose name is on its list,
+using that name as the third point of the triple. In the second round,
+order uniformly at random the remaining one-colour triples sharing
+no pair with a first-round choice. In this order keep each triple
+earlier than every other triple with which it shares a pair.
+These two rounds together give a packing.
+
+Consider an edge with list $L$, $\ell=|L|<5$, and a colour $i\in L$.
+Let $a,a'$ be the multiplicities of $i$ at the two ends of the edge.
+The candidate consisting of this edge and $i$ has probability $1/5$
+of being selected in the first round. It is available for the second
+round with probability at least
+\[
+  \frac{(5-\ell)(6-a-a')_+}{20},\qquad x_+=\max(x,0).
+\]
+Indeed the edge itself must fail, and at most $a+a'-2$ of the other
+four classes are forbidden as the class bearing $i$. Before allowing
+for other first-round choices there are $\ell+a+a'-2$ competitors
+including this candidate. We bound the conditional expectation more
+closely.
+
+At one endpoint put
+\[
+ Z=\sum_{\substack{K\ \text{another slot}\\i\in K}}
+ \left(\frac{|K|-1-(|K|-|K\cap L|)/(5-\ell)}{3}
+       +\frac{|K\cap L|-1}{6}\right).
+\]
+Here a different slot may carry the same list. Put $z=\lfloor6Z\rfloor$
+for $a<4$ and $z=0$ for $a=4$. Define $z'$ in the same way at the
+other end.
+
+Condition on availability, whenever possible. The failed name is
+uniform outside $L$ and the class bearing $i$ is uniform among the
+allowed other classes, independently. The three remaining names are
+uniformly assigned. Each $K$ in the sum belongs to one of these three
+classes. The first term is the probability that this slot succeeds,
+averaged over the failed name. On success the competitor using $i$
+in that slot is removed. In addition, with probability
+$(|K\cap L|-1)/3$ the chosen name is in $K\cap L$. On that event the
+competitor on the original edge using that name is also removed.
+We charge half this second saving, since each colour can be charged
+at most once at each end. These two types of competitor are disjoint.
+The exterior slots at opposite ends are different edges of the simple
+graph $D$. Linearity of expectation suffices, even if some slots at
+opposite ends have the same colour class.
+
+The expected number of available competitors, including the candidate,
+is therefore at most
+\[
+ D_0=\ell+a+a'-2-(z+z')/6.
+\]
+Given their number $j$, the candidate wins with probability $1/j$.
+Convexity of reciprocation gives a conditional probability at least
+$1/D_0$.
+
+\subsection{Splitting the estimate between endpoints}
+
+An integer certificate specifies several tables of values $V(\ell,a,z)$.
+Here we express their entries in actual units, dividing the stored
+integers by $100\,000$. For every two endpoint types with the same
+list size the checker verifies
+\begin{equation}\label{five:V}
+ V(\ell,a,z)+V(\ell,a',z')\ \le\
+ \begin{cases}
+ (5-\ell)(6-a-a')/(10D_0),&a+a'<6,\\
+ 0,&a+a'\ge6 .
+ \end{cases}
+\end{equation}
+It checks $D_0>0$ in the first case. Take $V=0$ for $\ell=5$. The
+endpoint sum is a lower estimate for twice the unconditional second-round
+probability of selecting this candidate. It may be negative.
+
+For a star $S$ write
+\[
+ W(S)=\sum_{L\in S}\left(\frac{\ell}{5}-\frac12+
+                    \sum_{i\in L}V(\ell,a_i,z_i)\right),
+ \qquad \ell=|L|.
+\]
+Summing over the stars counts both ends of each edge. Hence twice the
+expected size of the packing, before any extra triple, is at least
+$e+\sum_S W(S)$.
+
+If $p\le12$ take $g=1$ when a non-tight star exists. For $p=13,14$
+take $g=1/2$ when a non-tight star has a list of length two. In all
+other cases put $g=0$. This is a lower bound for the expected gain of
+\emph{one} possible addition, using a fixed qualifying star. Indeed
+the incident colours are a uniform injection, and the second round
+fills just a subset of the failed slots. An edge of $Q$ left on
+unused colours gives an extra triple by adjoining the root. No pair
+inside $X$ has yet been used. Items 3 and 4 of Section~\ref{five:small}
+give the two bounds. It follows that
+\begin{equation}\label{five:upper}
+ \sum_S W(S)\le2p-e-2g\le9-2g.
+\end{equation}
+
+\section{An integer certificate for the contradiction}\label{five:certificate}
+Each of four tables contains endpoint values $V$ and three nonnegative
+numbers $R_3,R_4,R_5$. Within a table, each parameter row has the form
+\[
+ (q,t,\ind_{g>0},\lambda_{43},\lambda_{44},\lambda_{53},\lambda_{54},
+                 \beta_3,\beta_4,\omega).
+\]
+The last seven entries are nonnegative and have the same units as $V$.
+Use the following partition.
+\begin{itemize}
+\item For $11\le p\le17$ take $q=p$. For $p\ge18$ take $q=18$ if $e=27$,
+and $q=19$ otherwise. By~\eqref{five:e}, at $q=18$ we have $p=18$,
+and at $q=19$ we have $e\ge28$.
+\item Use $t=3$ if $14\le q\le16$ and $s=3$. Use $t=1$ otherwise.
+The flag $\ind_{g>0}$ is the indicator of the bonus condition.
+These cases use seventeen rows in all.
+\item Put $h=2(2q-9)$, except that $h=28$ for $q=11$ with $g=0$ and
+$h=56$ for $q=19$. Thus $2e\ge h$ by~\eqref{five:e} and the end
+of Section~\ref{five:roots}.
+\end{itemize}
+
+On a non-tight star count zero soft colours and zero medium colours.
+For $S$ let $r(S)$ sum, over its slots of length $\ell\ge3$, the terms
+\[
+ R_\ell\,\sgn(\text{number of soft colours in the slot}-1).
+\]
+If one endpoint contributes positively, the other contributes its
+negative by item 1 of Section~\ref{five:roots}. Thus $\sum_S r(S)\le0$.
+Here and below the sign of zero is zero.
+
+For $\ell=4,5$ and $k=3,4$ let $U_{\ell k}(S)$ sum, over slots of length
+$\ell$, the value $-1$ if $d<k$ and otherwise
+\[
+ \sgn(\text{number of medium colours in the slot}-1).
+\]
+For $p\le8+2k$ this sum over all stars is at most zero by item 4
+and the exclusion of its concluding configuration. Each
+$\lambda_{\ell k}$ vanishes outside that range.
+
+Write $J_j(S)$ for the indicator of a soft star of degree $j$.
+Where $\beta_j>0$, Section~\ref{five:roots} gives
+$\sum_S J_j(S)\le K_j$. Here $K_3=1$ through $q=14$ and $K_3=4$
+at $q=15$, while $K_4=t$ through $q=16$ and $K_4=5$ at $q=17$.
+The corresponding coefficient is zero beyond each range. Finally
+$\omega$ vanishes except at $q=18$, where
+$\sum_S(4-d)$ is nonnegative and congruent to $-54$ modulo four,
+so it is at least two.
+
+The local inequalities in the certificate are
+\begin{equation}\label{five:final}
+\begin{split}
+ W(S)+r(S)+\sum_{\ell,k}\lambda_{\ell k}U_{\ell k}(S)
+      +\beta_3 J_3(S)+\beta_4 J_4(S)-\omega(4-d)\\
+ >\frac{d}{h}\big(9-2g+\beta_3K_3+\beta_4K_4-2\omega\big).
+\end{split}
+\end{equation}
+Use the 175 profiles in each case with the following exclusions.
+\begin{enumerate}
+\item Discard a soft star if $q<10+d$, and a star of degree three
+with $b=5$ and a list shorter than five if $q<14$.
+\item In a zero-bonus case discard any non-tight star at $q\le12$,
+and any non-tight star with a list of length two at $q=13,14$.
+\item When $t=3$, exclude a soft star of degree three for $q\le15$.
+Every soft star of degree four must then have two intersecting
+slots of length two, since it is a witness in the triangle.
+\end{enumerate}
+All exclusions follow from Sections~\ref{five:small} and~\ref{five:roots}.
+After clearing denominators the 1\,660 inequalities~\eqref{five:final}
+hold with margin at least $91d/100\,000$ in the displayed units.
+The parenthesis on the right is positive. Summing over stars uses
+$\sum_S d=2e\ge h$. The total on the left is at most
+$9-2g+\beta_3K_3+\beta_4K_4-2\omega$ by~\eqref{five:upper}
+and the signed sums above. This is a contradiction, proving
+Theorem~\ref{five:main}. \hfill$\square$
+
+\subsection{Reproducing the finite checks}
+The repository linked on the first page contains
+\key{certificate.txt}. Begin a table with an \key{R} record listing
+$R_3,R_4,R_5$. A \key{V} record consists of the key
+$1000\ell+100a+z$ and the corresponding value. Each \key{C} record
+is one parameter row. Each table needs 54 endpoint types. In all
+there are 4\,232 ordered checks of~\eqref{five:V}. Linear programming
+helped to choose the coefficients. Verifying them requires only
+integer arithmetic.
+
+Run \key{python3 verify.py} with a C++20 compiler and Node.js. The
+C++ program orders the five membership columns for each permutation
+of the slots to identify isomorphic stars. It uses all 763 nonempty
+matchings of the complete graph on eight points, and checks vertex
+payments by subsets. For the conditional drop it enumerates names
+on the failed slot and on another slot. The JavaScript program instead
+permutes colours, branches on the least available vertex for matching
+and on the two ends of an uncovered edge for covering, and evaluates
+the intersection formula for $Z$. It contains the same coefficient
+data. For nonadjacent pairs the two programs examine respectively
+14\,820\,060 and 7\,336\,380 configurations because of the extra
+symmetry reduction in the latter. The driver also checks that ten
+alterations of the certificate fail at specified tests. These runs
+verify the finite lemmas and inequalities. The deductions relating
+them to arbitrary families are the arguments above.
+
+\section{Four points leaving a packing}\label{four:start}
+
+Here a bounded number of points may miss arbitrarily many tetrahedra.
+Write $\F$ for the family of all tetrahedra in a $3$-graph $\HH$.
+A packing in a family of $k$-sets has no repeated $(k-1)$-face, and
+a cover uses $(k-1)$-faces, one or more in each member. Their optimal
+sizes are denoted by $\nu$ and $\tau$, respectively.
+
+\begin{theorem}\label{four:main}
+Suppose some set $X$ of at most four points leaves a packing, in the
+sense that no two tetrahedra disjoint from $X$ share a triple. Then
+\[
+  \tau(\F)\le 3\nu(\F).
+\]
+In particular, on $n$ points,
+$|\HH|-3\nu(\F)\le\ex_3(n,K_4^{(3)})$.
+\end{theorem}
+
+The last assertion follows by deleting the triples of a cover.
+We prove the first by projecting at one point outside $X$.
+In this projection, tetrahedra missed by $X$ give triangles that may
+meet at vertices. We shall cut a graph of triangles and single edges
+to construct two packings. The cost of the triangles we drop is paid
+for by savings on the cover.
+
+\subsection{Minimality and graph links}\label{four:links}
+
+Take a counterexample with $|\HH|$ minimum, padding $X$ to four
+with isolated points if necessary. Members of $X$ will be called
+\emph{centres}, or colours, and all other points \emph{exterior}.
+Deleting triples of $\HH$ preserves the hypothesis. Every triple of
+$\HH$ occurs in a tetrahedron, as otherwise we could delete it.
+Use juxtaposition for sets of distinct points.
+
+For an active pair $ab$ let $G_{ab}$ be the graph with edges $cd$
+for $abcd\in\F$, omitting isolates. In such a graph a \emph{reduction}
+is a nonempty matching $J$ together with a payment of at most $|J|$
+vertices covering every edge outside $J$ incident to a vertex of $J$.
+No $G_{ab}$ admits one. Indeed, delete $acd,bcd$ for $cd\in J$ and
+$abz$ for each paid vertex $z$. This covers the $|J|$ tetrahedra
+through $ab$ selected by $J$ and every tetrahedron sharing a face
+with them. A packing of what remains extends by those $|J|$ members.
+Minimality would therefore give the required cover.
+
+Likewise let $T$ be the family of triples obtained by omitting one
+active point $v$ from the tetrahedra through it. Put $p=\nu(T)$.
+For every maximum packing $M$ of $T$,
+\begin{equation}\label{four:point}
+  \tau(T)\ge \tau(T\del M)\ge 2p+1,\qquad p\ge 11.
+\end{equation}
+Indeed, a cover of $T\del M$ of size at most $2p$ would allow us
+to delete the $p$ triples of $M$ and extend at most
+$2p$ covering pairs by $v$ to delete all other tetrahedra through $v$.
+Again the remaining packing extends by $p$. The bound on $p$ follows
+from the small packing theorems~\cite[Theorem 1]{nine}
+and~\cite[Theorem 1]{ten}.
+
+\begin{lemma}\label{four:hall}
+In an active graph link every nonempty independent set has strictly
+more neighbours than members. If an independent set has one fewer
+member than its complement, every point of the complement sees at
+least two of its members. The graph has minimum degree at least two
+and order at least five. In orders five and six the minimum degrees
+are at least three and four, respectively.
+\end{lemma}
+\begin{proof}
+A smallest independent set violating strict expansion has a matching
+onto its neighbourhood by Hall's theorem. Paying the neighbourhood
+gives a reduction. In the second assertion, no point can see zero
+members. If a point sees just one, match it there and match the other
+members into the rest of the complement by strict expansion.
+Pay that rest.
+
+The minimum degree follows by taking a singleton. In orders three
+and four the graph would be complete, and a reduction takes one edge
+paying the third point, or a perfect matching paying the ends of one
+of its edges. In orders five and six no three points are independent.
+Thus the non-neighbours of any point $x$, excluding $x$ itself, form a
+clique. In order five, if $x$ has two neighbours, pay both, match $x$
+to one and match its two non-neighbours to each other. In order six,
+if $x$ has three neighbours, match two adjacent ones to each other
+and the third to $x$, and match the non-neighbours together, paying
+the three neighbours. If $x$ has two neighbours, match one to a
+non-neighbour $z$ if possible, the other to $x$, and the remaining
+non-neighbours together. Pay both neighbours and $z$. If no such $z$
+is available, there is a triangular component, itself reducible.
+\end{proof}
+
+\subsection{What the exterior of a graph link can contain}\label{four:exterior}
+
+For an exterior active pair $ab$, write
+\[
+ X_{ab}=\{i\in X:abi\in\HH\},\qquad h=|X_{ab}|.
+\]
+These are exactly the active centres in $G_{ab}$, since every triple
+is used. The exterior induced subgraph of this link consists of
+$s$ independent edges and $u$ further vertices, isolated in that
+subgraph. This follows from the packing hypothesis. Call the centre
+neighbours of any exterior vertex of the link its \emph{list}.
+The graph on $X_{ab}$ is denoted by $Q$.
+
+\begin{lemma}\label{four:types}
+The possible parameters satisfy
+\[
+\begin{array}{c|c|c}
+s&u&h\\ \hline
+0&1,2,3&4\text{ or }(u,h)=(2,3)\\
+1&0,1&3,4\text{ with }h=4\text{ if }u=1\\
+2&0,1&3,4\text{ with }h=4\text{ if }u=1\\
+3&0&4 .
+\end{array}
+\]
+If $s+u=3$ and $s\ge2$, or if $s=2$ and $h=3$, then $Q$ is empty.
+For $s\ge2$ it never contains two disjoint edges.
+\end{lemma}
+\begin{proof}
+The order bound gives $s+u>0$. By strict expansion we can match all
+$u$ additional vertices to centres. Together with the $s$ edges
+this forces $s+u<h$, since otherwise all centres could be paid.
+The impossibility of two disjoint edges in $Q$ when $s\ge2$ follows
+by using them with the exterior edges and paying the centres.
+The same reasoning excludes even one internal edge when $s=h-1$.
+For $(s,u,h)=(2,1,4)$ the additional vertex sees at least two
+centres. It will follow just below that it sees at least three,
+so that one internal edge would again give a reduction.
+
+The order and degree bounds of Lemma~\ref{four:hall} now leave only
+$(s,u,h)=(1,2,4)$ to exclude from the table. Write $ab$ temporarily
+for the unique exterior edge in this graph link and $c,d$ for
+its additional vertices. Their lists $C,D$ have size at least two,
+and $|C\cup D|\ge3$. Whenever distinct representatives for $c,d$ are
+chosen, the complementary pair of centres must be independent.
+Otherwise take that pair, $ab$ and both representative edges and pay
+all centres.
+
+
+If $C\cup D$ has size three, every pair in it can be assigned.
+The fourth centre $x$ has no centre neighbour, so it sees both
+$a,b$. One of these, say $a$, sees some $i\in C\cup D$, since
+otherwise $abx$ is a triangular component. Match $ai,bx$ and send
+$c,d$ to the remaining two centres, paying $a$ and $C\cup D$.
+
+If $C\cup D=X$, there is a perfect matching between the four
+exterior points and $X$. Indeed $a,b$ see at least two centres
+between them, since otherwise $ab$ gives a reduction. A triple
+$a,b,c$ or $a,b,d$ seeing only two centres would give one as well
+by taking $ab$ and matching the third point into those centres.
+All other Hall conditions follow at once. The only possible internal
+edges are $C$ and $D$ when these have size two, since the complementary
+pair to an internal edge cannot be assigned to $c,d$. With no such
+edge pay all four exterior points. With just one, say $C$, leave
+unpaid $c$ and all centres except the element of $C$ not matched to
+$c$. With two, the two edges partition $X$. Leave unpaid $c,d$ and
+their partners. Each payment gives a reduction for the perfect
+matching.
+
+This proves the table. To finish the assertion about $Q$, let $xyz$
+be any exterior triple in $\HH$ and put
+\[
+  L_{xyz}=\{i\in X:xyzi\in\F\}
+          =X_{xy}\cap X_{xz}\cap X_{yz}.
+\]
+The equality uses the entire family of tetrahedra.
+If $xyz$ lies in no exterior tetrahedron, each of its pairs has
+$u\ge1$. By the table, either all three palettes have size four
+or one has $(s,u,h)=(0,2,3)$. In the latter link the third exterior
+point sees all three centres by the order-five degree bound. Thus
+$|L_{xyz}|\ge3$. This applies to every additional vertex and proves
+the remaining assertion about $Q$.
+\end{proof}
+
+All lists have size at least two. To see the remaining case, let
+$xyz$ lie in an exterior tetrahedron. A list of size below two would
+require all three palettes in the intersection to have size three.
+In $G_{xy}$ this forces $u=0$. For $s=1$ the degree bound in order
+five gives $z$ at least two centre neighbours. For $s=2$ the three
+centres are independent in order seven, and Lemma~\ref{four:hall}
+again gives at least two. We shall also use the consequence
+\begin{equation}\label{four:long}
+ |X_{xy}|=|X_{xz}|=4\quad\Longrightarrow\quad |L_{xyz}|\ge 3
+ \quad(xyz\in\HH).
+\end{equation}
+
+\subsection{Local choices at a pair}\label{four:choices}
+
+For the next lemma write $a,b,c,d$ for exterior vertices in a fixed
+graph link, with corresponding lists $A,B,C,D$. In particular these
+letters exclude the two points defining the link. To \emph{reserve}
+a pair $ij\in Q$ at two vertices means to give their lists distinct
+representatives avoiding $i,j$.
+
+\begin{lemma}\label{four:reserve}
+The following properties hold.
+\begin{enumerate}
+\item If $s\le1$, or $(s,u,h)=(2,0,4)$, then $|Q|\ge2$.
+\item If $s=1$, or $(s,u)=(2,0)$, the lists at the two ends of any
+exterior edge have union of size at least three.
+\item If $(s,u,h)=(1,1,4)$ or $(2,0,4)$, at least two different
+pairs of $Q$ can be reserved at the ends of any given exterior edge.
+For $(s,u,h)=(0,3,4)$ the same holds at any two exterior vertices.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In orders five and six with $s\le1$, each centre has a centre
+neighbour by Lemma~\ref{four:hall}, and there are at least three
+centres. In order seven with four centres, if $|Q|\le1$ there are
+three independent centres and the fourth sees at most one of them,
+also impossible by that lemma. With three independent exterior points
+each centre sees at least two, so any two exterior lists have union
+$X$. Both have size at least three and can represent any pair.
+
+Suppose $ab$ is the only exterior edge. For $u=0$ in order six
+both lists have size at least three. In order five if their union
+has size two, the third centre has degree at most two. For $u=1$ let
+$c$ be the additional vertex. If $l\in X\del(A\cup B)$, then $c$
+sees $l$. Otherwise match $c,l$ to distinct centres in $S=X\del\{l\}$
+and take $ab$, paying $S$. Also $S$ is independent, since otherwise
+one of its edges together with $ab,cl$ permits the same payment.
+Two omitted centres would now give the first at most one neighbour
+in $S$, contrary to Lemma~\ref{four:hall}. Hence $A\cup B=S$,
+any pair in $S$ can be assigned to $a,b$, and every edge of $Q$
+can be reserved.
+
+If $A\cup B=X$, the only pairs that cannot be reserved are $A,B$
+themselves when they have size two. If $|Q|=2$, the two edges cannot
+be disjoint, as then we could take them and $ab$, paying $a,b,c$.
+If they share a centre $i$, both $a,b$ see at least two points in
+the independent triple $X\del\{i\}$. Neither $A$ nor $B$ can be an
+edge of $Q$. For $|Q|\ge3$ failure would require exactly three edges,
+including disjoint pairs $A=ij$ and $B=kl$, say with third edge
+$ik$. As $|C|\ge3$, suppose by symmetry that $k\in C$. Take
+$ij,bl,ck$ paying $a,c,k$, a reduction.
+
+Now suppose there are two exterior edges $ab,cd$ and $u=0$. If
+$h=3$ the centres are independent. If $A\cup B$ were a pair $I$,
+the third centre $i$ would see $c,d$ by minimum degree, and $d$
+sees some $j\in I$ since $|D|\ge2$. Take $ab,ic,dj$ and pay $I$
+and $d$. Henceforth $h=4$ and we write $X=\{i,j,k,l\}$, relabelling
+as needed.
+
+\emph{At least two internal edges.}
+The centres cannot be independent by strict expansion. Suppose their
+only edge is $ij$. Both $k,l$ see at least two exterior vertices.
+If they can be assigned to $a,b$, take $ak,bl,ij,cd$ and pay all four
+exterior vertices, and likewise for $c,d$. If $a,b$ see both between
+them, only one of $a,b$ can see either, say $b$. Thus $c,d$ also
+see both between them and only one sees either, say $c$. This gives
+$A=D=ij$. Take $ai,dj,bk,cl$ paying $b,c,j,d$.
+
+
+Otherwise $a,b$ omit $k$, say, so $c,d$ both see $k$ and must omit
+$l$, which $a,b$ then both see. Each exterior vertex sees at least
+one of $i,j$, and between them they see both by minimum degree.
+We can assign $i,j$ to one vertex from each edge, say $b,d$. Take
+$al,ck,bi,dj$ paying $b,d,i,j$.
+
+\emph{An omission rule.}
+Suppose $a,b$ both omit $l$ and $ij\in Q$. Then $l$ sees one of
+$c,d$, since otherwise $ab,cd,ij$ paying $i,j,k$ gives a reduction.
+If $l$ sees $c$, then $d$ cannot see $k$, since otherwise we can take
+$ab,ij,cl,dk$ paying $i,j,k,d$.
+
+\emph{The union cannot have size two.}
+Suppose $A=B=ij$. Then $ij\notin Q$, as otherwise take $ab,ij$
+paying $i,j$. If $kl\in Q$, some other edge is present, say $ik$ by
+symmetry. If $j$ sees neither $c$ nor $d$, take $ai,bj,kl,cd$ paying
+$i,k,l,a$, and likewise with $i,j$ interchanged. If both $i,j$
+see one of $c,d$ but cannot be assigned to them, both see only $c$,
+say, so $D=kl$. Now $d$ sees $l$, and the omission rule with $ik$
+excludes $j\in C$. Thus the assignment exists, say $ci,dj$, and we
+can take $ab,kl,ci,dj$ paying $i,j,c,d$.
+
+If $kl\notin Q$, then $Q$ consists of two edges between $ij$ and
+$kl$ with a common end, since $Q$ has no disjoint edges.
+If these are $ik,il$ and $j$ sees neither $c$ nor $d$, take $ai,bj$
+paying $a,i$. If $j$ sees $c$, the omission rule twice excludes
+$k,l$ from $D$, so $D=ij$. Now $k,l$ both see $c$ by minimum degree
+and the rule excludes $j\in D$. In the remaining case $Q$ consists
+of $ik,jk$. Then $l$ sees $c,d$ and the rule gives $C=D=kl$.
+Take $ai,bj,ck,dl$ paying $a,i,c,k$.
+
+\emph{Reserving a pair.}
+If $A\cup B=X$, again only $A,B$ when of size two can be unavailable.
+They cannot both be edges of $Q$, as these would be disjoint.
+If $|Q|=2$ and $A$ is one of its edges, write $A=ij$ and
+$Q=\{ij,ik\}$. Then $l\in B$, so take $ik,cd,aj,bl$ paying
+$i,b,c,d$. This settles the case of union four.
+
+Otherwise $A\cup B=S=X\del\{l\}$ and every pair in $S$ can be assigned.
+It suffices that two edges of $Q$ contain $l$. If not, some edge
+$ij$ lies in $S$. By the omission rule we can assume $l\in C$
+and $k\notin D$, where $k$ is the third point of $S$. If $k\notin C$
+either, assign $l$ and one of $i,j$ to $c,d$, say $cl,di$, since
+$|D|\ge2$. Assign $k,j$ to $a,b$, say $ak,bj$. Take all four and
+pay $b,d,i,j$. Only $ak,cl$ remain unpaid, as $kl\notin Q$.
+If instead $k\in C$, the omission rule forces $l\notin D$,
+so $D=ij$. The same rule with any edge of $Q$ in $S$ forces that
+edge to be $ij$. Since $|Q|\ge2$ and there are no disjoint edges,
+we may suppose $il\in Q$. Take $il,ab,kc,jd$ paying $i,j,k,c$.
+This last reduction proves the lemma.
+\end{proof}
+
+\subsection{The choice of projection}\label{four:projection}
+
+Let $B$ be the graph of exterior pairs in at least two exterior
+tetrahedra. For each exterior point $v$ put
+\[
+  P_v=\{ij\subseteq X:vij\in\HH\},\qquad q_v=|P_v|.
+\]
+For $vy\in B$, if $h=4$ the graph $Q$ of $G_{vy}$ is precisely
+$P_v\cap P_y$. As it contains no two disjoint edges, it has at most
+three edges. For $h=3$ there is no internal edge on the three active
+centres, so the intersection contains only pairs through the inactive
+one. Thus $q_v+q_y\le9$. When $s+u=3$ on $vy\in B$, we even have
+$q_v+q_y\le6$ by Lemma~\ref{four:types}.
+
+If $B$ is nonempty, choose $v$ minimizing $q_v$ over its nonisolated
+points. Otherwise choose any active exterior $v$, which exists since
+four points support at most one tetrahedron. Fix its triple link $T$
+as in~\eqref{four:point}, and write $q=q_v$. Form the graph $D$ of
+exterior pairs in $T$, writing $L_{yz}=L_{vyz}$ on each edge $yz$.
+The wholly exterior triples of $T$ are $f$ edge-disjoint triangles in
+$D$, called exceptional triangles. Delete their edges to obtain $D_0$.
+Put $e=|E(D)|$ and $e_0=|E(D_0)|$. The edges of $D$ together with
+$P_v$ cover $T$, so
+\begin{equation}\label{four:budget}
+ e=3f+e_0,\qquad 2p+1\le\tau(T)\le e+q,\qquad e\ge23-q.
+\end{equation}
+We will use $q\le6$ always and $q\le4$ when $B$ is nonempty.
+
+Call the exceptional triangles and the individual edges of $D_0$
+the \emph{rows}. Each point $y$ in these rows lies in $s$ triangles
+and $u$ single edges, using the parameters of $G_{vy}$. Thus rows
+meet in at most one point and each point belongs to at most three
+rows. Each triangle side has a list of at least two colours and each
+single edge has at least three. A properly list-coloured edge $yz$
+of colour $i$ gives the triple $iyz$. For any partial proper colouring
+we can take all the resulting triples together with each exceptional
+triangle having no coloured side. This is a packing, since the colours
+do not repeat at a point and the triangles have disjoint edge sets.
+
+Let $n_5,n_6$ count points of degrees five and six in $D$, respectively.
+By Lemma~\ref{four:types} these are exactly the points in three rows
+including at least one triangle, with $(s,u)$ respectively $(2,1)$
+and $(3,0)$. If $n_5+n_6>0$ we have $q\le3$ by the choice of $v$.
+In this case we can save an integer $g$ on the cover in
+\eqref{four:budget}, where
+\begin{equation}\label{four:savings}
+   \tau(T)\le e+q-g,\qquad g\ge n_5/6+2n_6/7.
+\end{equation}
+Indeed, choose a random order of these points and retain those before
+all their neighbours among them. At each retained $y$ replace its
+incident pairs in $D$ by the four pairs $yi$, $i\in X$.
+The retained points are independent, so each exceptional triangle
+still has an edge paid. At a point of degree $t$ this saves $t-4$
+whenever retained, with probability at least $1/(t+1)$. Choose an
+outcome at least as good as the mean.
+
+
+\subsection{Cutting the row graph}\label{four:cut}
+
+The intersection graph of the rows has maximum degree six, and
+single edges have degree at most four. Choose a maximum cut with
+as few rows of internal degree three as possible, counting both parts.
+Internal degree counts neighbours in the same part. Each row has at
+least as many neighbours across the cut as within its part. Thus
+internal degree is at most three. A row of internal degree three,
+called \emph{high}, is a triangle of total degree six. Each of its
+points is in three rows, so all its lists have at least three colours
+by~\eqref{four:long}. Other rows are \emph{low}.
+
+A high row is \emph{critical} if at each of its three points it meets
+a high neighbour in its own part. In this case all three contacts
+are distinct and at different points.
+
+\begin{lemma}\label{four:deletions}
+We may discard $b$ rows so that no critical row remains, with
+\[
+ b\le (20n_5+31n_6)/126 .
+\]
+Internal degrees and the designation of high rows are recomputed
+after discarding. No row changes part.
+\end{lemma}
+\begin{proof}
+Moving a critical row to the other part preserves the size of the
+cut. It stays high while its three former internal neighbours cease
+to be high. Hence its three neighbours across the cut must all become
+high by our tie-breaking rule. Each was therefore a triangle of
+total degree six and internal degree two.
+
+Let $R$ be the number of critical rows and $\sigma$ the number of
+points on them. Each such point lies in two high rows in one part
+and one low triangle in the other, so $3R\le2\sigma$ and
+$\sigma\le n_6$. The low triangle has four neighbours across the cut,
+hence can play this role at most twice. It follows that there are at
+least $\sigma/2$ distinct such triangles. Let $N$ count the high rows
+in the union of the internal closed neighbourhoods of the critical
+rows. All these $N$ rows and the $\sigma/2$ or more low witnesses
+are triangles of total degree six, giving
+\[
+   3N+3\sigma/2\le2n_5+3n_6
+\]
+by counting triangle incidences at points in three rows.
+
+Take the internal closed neighbourhoods of critical rows as the
+edges of a $4$-uniform hypergraph on those $N$ rows, ignoring
+duplicates. By the transversal bound of Thomassé and Yeo~\cite{ty}
+we can meet them all with at most
+\[
+ \frac{5N+4R}{21}
+ \le\frac{10n_5/3+5n_6+\sigma/6}{21}
+ \le\frac{20n_5+31n_6}{126}
+\]
+rows. Discard these. No new high row can arise, and a surviving
+high row keeps all three internal neighbours. Thus any critical row
+after the deletion would already have been critical and would have
+lost a member of its closed neighbourhood.
+\end{proof}
+
+\subsection{Colouring a part}\label{four:colour}
+
+Work in one part of the cut after the deletions. A \emph{contact}
+is now a point common to two or more retained rows of this part.
+A point of a row belonging to no other such row is private.
+
+\begin{lemma}\label{four:packing}
+In each part we can properly list-colour every single edge and two
+sides of each triangle in the part. Hence $2p\ge e-b$.
+\end{lemma}
+\begin{proof}
+\emph{Triple contacts.}
+The three rows meeting at such a point each have two neighbours
+there. They have no further contact unless high, in which case they
+have one additional contact. In a high triangle use the side from
+the common point to its private point, offering at least three
+colours. In a low triangle offer the union of its two lists at the
+common point. A single edge offers its list. Each offer has size
+at least two. In fact, the offers of any two of the rows have union
+of size at least three. This needs checking only for two low
+triangles. If their four lists there used only two colours, their
+two corresponding exterior edges in the graph link $G_{vy}$ at
+the contact $y$ would give a reduction paying those two colours.
+Indeed those edges belong to a matching in the exterior subgraph.
+
+Assign distinct colours at the triple contact by Hall's theorem.
+A low triangle uses a side realising its colour, and the side between
+its private points can then avoid it. A high triangle still needs
+the side joining its private point to its other contact. That side
+retains a list of at least two after excluding the colour just used.
+Treat it as a terminal edge with just one contact.
+
+\emph{Low chains.}
+All further contacts are double. For each remaining low triangle
+take a private point as the middle of a two-edge path. Use also the
+single edges and the terminal edges just prepared. These edges form
+paths and cycles, since at a contact each participating row uses
+just one edge there. Every list has at least two elements. An even
+cycle is list-colourable, by alternating if all lists are the same
+pair, or starting with a colour absent from the last list if two
+consecutive lists differ, choosing the direction suitably. A list
+of size at least three can always be left to the end. An odd cycle
+contains at least one edge of $D_0$ with three or more choices, since
+terminal edges cannot lie in cycles and low triangles contribute in
+pairs. Any path can be coloured greedily from either end even when
+one specified colour is forbidden there.
+
+The remaining high rows have three distinct contacts each. At least
+one is with a low chain, by absence of critical rows. The graph on
+the remaining high rows has maximum degree two, with components
+isolated vertices, nontrivial paths and cycles. Each low path abuts
+high rows only at its ends.
+
+\emph{An isolated high row.}
+A chain colour at each of its three points forbids that colour
+there. Each side retains at least one choice. Failure to colour
+two sides with distinct colours requires the three remaining lists
+to be the same singleton. Then the three forbidden colours are
+distinct and each original list consists of the common survivor
+and the two forbidden colours at its ends. Thus the forbidden
+colour at a point must be the one missing from the opposite list.
+There is at most one bad pattern. It suffices to prevent one colour
+at any one chain end there.
+
+\emph{A nontrivial path of high rows.}
+An end triangle has low contacts $x,y$ forbidding $i,j$, respectively,
+and a high contact $z$. With $A,B,C$ the lists of $xy,xz,yz$,
+choose a colour for $xy$ from $A\del\{i,j\}$ and a distinct one
+towards $z$ from
+\[
+   (B\del\{i\})\cup(C\del\{j\}).
+\]
+There is always a choice. There can be just one possible colour
+towards $z$ only if the first set is a singleton $\{k\}$ and the
+second is a pair $\{k,l\}$. This forces four different colours and
+\[
+ A=\{i,j,k\},\qquad B=\{i,k,l\},\qquad C=\{j,k,l\}.
+\]
+Again there is at most one bad pattern, determined by the missing
+colours of $B,C$. Excluding it at one end triangle suffices. In
+each interior triangle use its low contact as the middle of a
+two-edge path, avoiding the forbidden colour on both edges.
+Each list still has size at least two. Start at the other end
+triangle, colour through the path, and use the two options at
+the chosen end to finish. For a cycle of high rows use the same
+two-edge paths throughout. The resulting even cycle has lists of
+size at least two.
+
+\emph{Making the choices simultaneously.}
+Make one request for each isolated high row and one for each
+nontrivial path of high rows. An isolated row offers its three
+low incidences. A path offers four, using both end triangles,
+since either end will suffice. Each low path accounts for at most
+two incidences. Consequently Hall's theorem assigns a different
+low path to each request, even if \emph{one specified low path is
+unavailable}. Indeed any $r\ge1$ requests still have at least
+$\lceil(3r-2)/2\rceil\ge r$ paths. Colour each assigned path from
+the chosen incidence, avoiding a colour there to exclude the bad
+pattern if needed. Colour the remaining low paths freely and
+complete all high rows as above.
+
+In each part, take the triples represented by the colouring and
+take every exceptional triangle outside the part, including every
+discarded triangle, as a triple in its own right. The size is $f$
+plus the number of retained rows in that part. The two sizes sum
+to $2f+f+e_0-b=e-b$.
+\end{proof}
+
+
+\subsection{Two extra triples}\label{four:bonuses}
+
+Suppose $n_5+n_6>0$. By~\eqref{four:savings} and
+Lemma~\ref{four:deletions},
+\[
+    b\le(20n_5+31n_6)/126<n_5/6+2n_6/7\le g.
+\]
+If $q=0$, Lemma~\ref{four:packing} already contradicts
+\eqref{four:point}. For $q>0$ we claim that the two packings can
+be enlarged by two triples in total. Since $q\le3$, this gives
+\[
+  2p\ge e-b+2\ge e-g+3\ge \tau(T),
+\]
+again impossible.
+
+A triple of $T$ wholly in $X$ can simply be added to both packings.
+Assume there is none. For exterior $y\ne v$ put
+$Q_y=\{ij\subseteq X:yij\in T\}$. This is $Q$ in $G_{vy}$ when
+$vy$ is active. Call $y$ a support when $Q_y$ is nonempty.
+Each $ij\in P_v$ lies in $Q_y$ at two or more different supports,
+by the minimum degree of $j$ in $G_{vi}$ and the absence of a triple
+of $T$ wholly in $X$. By Lemmas~\ref{four:types} and
+\ref{four:reserve}, each support has at least two pairs in $Q_y$.
+
+If every support is free of retained rows in at least one of the
+two parts, take two different supports, choosing different pairs,
+and add each triple in a free part of its support. The two additions
+are compatible even in the same part.
+
+It remains to consider a support $y$ used by retained rows in both
+parts. We will add a triple $yij$, $ij\in Q_y$, in each part.
+The choices can be made independently. It suffices to leave $i,j$
+unused at $y$. Since $Q_y$ is nonempty, $y$ has one of the following
+three configurations within a part.
+
+\begin{enumerate}
+\item A single edge of $D_0$. To reserve some pair it suffices to
+avoid the colour common to every pair of $Q_y$ if such a colour
+exists. There is at most one. Preassign an allowed colour to this
+edge, which is an end edge of a low path unless there is a triple
+contact at its other end.
+\item Two edges of $D_0$. Then $s=0,u=3$. They are consecutive
+in a low chain, and Lemma~\ref{four:reserve} gives two distinct
+ordered colour assignments reserving a pair.
+\item One triangle. The parameters are $(s,u,h)=(1,1,4)$ or
+$(2,0,4)$, since $y$ also occurs in the other part. This triangle
+cannot be high, as $y$ belongs to just two rows in total.
+Use the private point $y$ as the middle of its two-edge path.
+Again the lemma gives two distinct ordered colour assignments.
+\end{enumerate}
+In cases 1 and 3 there may be a triple contact elsewhere on the
+chosen row. There can be only one, and in case 3 the third point
+is private. Use the prescribed colour there first. The other two
+offers have size at least two and union of size at least three, as
+proved in Lemma~\ref{four:packing}, so the two other rows can still
+be served.
+
+Otherwise the prescription involves at most one low path or cycle.
+On a path, extend from the prescribed interval towards the free
+ends. On a cycle, two consecutive colours are prescribed. If a
+remaining list has size at least three, leave it to the end. If all
+remaining lists are the same pair, the remaining length is even, as
+each remaining low triangle contributes two and every single edge
+has a longer list. Alternation works since the prescribed colours
+are distinct.
+
+When the remaining lists are pairs and some two consecutive ones
+differ, at most one ordered pair of prescribed colours can prevent
+extension. Indeed, failure requires every choice along the remaining
+path to be forced from its initial end. Once two possible colours
+are available at one step, every colour of the next list is
+possible. Of the two initial obstructions in the first list, at
+least one fails to force a choice at the first change of list,
+since the two forced colours prior to that change are different.
+For the one obstruction that might propagate all the way, only
+one final colour can block it. Thus one of our two assignments
+always works. The Hall argument in Lemma~\ref{four:packing} tolerates
+the loss of this one path for serving requests. This proves the
+claim.
+
+\subsection{When triangles have fewer contacts}\label{four:finish}
+
+We finish the proof of Theorem~\ref{four:main} when $n_5=n_6=0$.
+Every triangle has total degree at most three in the row graph,
+hence internal degree at most one in the maximum cut. Let $j$ be the
+total number of pairs of triangles meeting within their own part.
+These pairs are isolated components there. They are disjoint as
+pairs of rows, so $j\le\lfloor f/2\rfloor$.
+
+Each such pair can have five sides coloured. Colour the first
+triangle completely by Hall, since all lists have size at least two
+and each two incident ones have union of size at least three by
+Lemma~\ref{four:reserve}. The second triangle can use a new colour
+at the common point by the same union bound, and can colour its
+opposite side as well.
+
+Every other triangle can be completely coloured. It has at most
+one contact in its part, with a single edge. There is at most one
+choice of colour on that edge to avoid. Indeed, after deleting
+its colour at the contact, the incident lists stay nonempty with
+union of size at least two. The opposite list has size at least
+two. Failure of Hall would force the union of all three lists down
+to that opposite pair, which requires deletion of the unique colour
+outside it. A single edge with $k$ triangle contacts has at most
+$2-k$ other single-edge neighbours in the part. Its list has size
+at least three, so colour the single edges greedily with these
+restrictions and then complete the triangles. Counting as before
+gives
+\[
+   2p\ge e+f-j .
+\]
+
+At the common point $y$ of a paired component, $s=2,u=0$.
+If $h=3$, replace its four incident pairs of $D$ in the cover by
+the three pairs from $y$ to its active centres. If $h=4$, add
+$yij$ with $ij\in Q_y$ to the opposite packing, as $y$ has no
+rows in that part. These common points are independent in $D$.
+None has a single edge, and no triangle can contain two of them
+since it would have two internal neighbours. Thus savings on the
+cover combine. We may use up to two such points in all, taking
+different pairs in the event of two additions in the same part,
+by Lemma~\ref{four:reserve}. Consequently
+\begin{equation}\label{four:dimers}
+  2p-\tau(T)\ge f-j+\min(j,2)-q .
+\end{equation}
+For $B$ nonempty and $f\ge4$ this is nonnegative, since $q\le4$.
+
+
+\emph{Few triangles and $B$ nonempty.}
+Here $e\ge19$. Give $D_0$ a proper four-edge-colouring by Vizing's
+theorem, as its maximum degree is at most three. Randomly permute the
+colours onto $X$, retaining the edges whose colour is on the list.
+We can take all $f$ exceptional triples in addition. Thus
+\[
+  2p-e\ge e_0/2-f,
+\]
+which suffices for $f\le2$. For $f=3$ we have $e_0\ge10$. By the
+choice of $v$, some two triangles meet at a point $y$, where there
+is no single edge. We can replace one of these exceptional triples
+by at least two coloured sides in expectation.
+
+Indeed, fix a legal full colouring of that triangle before blocking
+colours from $D_0$. At each of the two remaining points there can
+be at most one block. Complete any missing blocks arbitrarily before
+the permutation, and impose the blocks even when the corresponding
+edge was dropped. The fixed colouring survives with probability at
+least $1/4$. For equal blocks the unused colour suffices. For distinct
+blocks the two allowed two-element sets are different and therefore
+offer at least three ordered assignments out of twelve.
+
+Failure even to colour two sides has probability at most $1/12$.
+With fewer than two actual incident edges we can ignore the
+artificial blocks and one side keeps two choices. With two such
+edges the side opposite $y$ has a list of size at least three
+by~\eqref{four:long}. Thus all sides retain a choice. Failure
+would force the three remaining lists to be a common singleton.
+The two blocks must be distinct, and the original lists at $y$
+must be distinct pairs meeting at that singleton. At most one
+ordered pair of block colours works against us. Since the exceptional
+triple itself is always available, the expectation is at least
+$2+1/4-1/12$. The extra unit now gives $2p-e\ge e_0/2-f+2\ge4$,
+as required.
+
+\emph{No repeated exterior pair.}
+If $B$ is empty, the exceptional triangles are vertex-disjoint.
+Contract each to a point in $D_0$. The resulting multigraph has
+no loop and maximum degree at most three, since each triangle
+vertex has at most one incident single edge. It has a proper
+four-edge-colouring. For a simple graph use Vizing's theorem.
+A triple edge forms its own component, and a double edge can be
+removed and reinstated by induction, as at most two colours are
+forbidden at its ends together.
+
+Permute the four colours uniformly onto $X$ and retain single edges
+as before. In each triangle the incident single-edge colours are
+distinct. Complete them to three distinct colours $c_1,c_2,c_3$
+at the three points before permutation, and let $z$ be the fourth.
+On the side opposite point $i$ use $c_i$ if it belongs to its
+list $A_i$. If some failed side accepts $z$, use $z$ on one such
+side. There is no conflict at any point. The expected number
+coloured in this triangle is
+\[
+  \frac14\sum_i |A_i|
+  +\Pr\left(\bigcup_i\{z\in A_i,\ c_i\notin A_i\}\right).
+\]
+This is at least two. Only sums six and seven require inspection.
+Each two-element list gives an event of probability $1/3$,
+which suffices at seven. At six any two lists are distinct by
+Lemma~\ref{four:reserve}. Their events are disjoint for disjoint
+lists, and otherwise have intersection of probability $1/8$.
+Indeed $z$ must be the common element, and three of the six ordered
+assignments of the other colours to the two positions work.
+The union has probability at least $13/24$.
+
+It follows that $p\ge3e_0/4+2f\ge 2e/3$. Now
+$2p+1\le e+6\le3p/2+6$ forces $p\le10$,
+contrary to~\eqref{four:point}. This concludes the proof of
+Theorem~\ref{four:main}.
+
+\subsection{Separation above the Turán number}\label{four:dense}
+
+\begin{corollary}\label{four:example}
+For every positive multiple $w$ of ten there exists a $3$-graph
+on $w+4$ points satisfying Theorem~\ref{four:main} with
+\[
+ |\HH|-\ex_3(w+4,K_4^{(3)})
+   \ge\frac{3w^2-14w-12}{3w-6}>0 .
+\]
+In the tetrahedron family, even the triple link of each individual
+point has ordinary point transversal number at least six.
+\end{corollary}
+
+\begin{proof}
+Write $N_m=\binom m3$, $T_m=\ex_3(m,K_4^{(3)})$ and
+$\mu=T_w/N_w$. Start with an extremal tetrahedron-free system on
+$w$ points, randomly relabelled. Regard each block of ten points
+as the edges of a copy of $K_5$. Replace the internal triples of
+each block by all triples in its five four-point stars. For each
+star and each point $z$ outside its block, choose a balanced
+bipartition of the star and remove triples $abz$ with $a,b$ on
+the same side. Fix all blocks and cuts before drawing the random labelling.
+
+The remaining tetrahedra are exactly the stars. A new tetrahedron
+uses a new triple in a star. Within the block, two edges of $K_5$
+in that triple already determine their common endpoint, forcing
+the fourth edge into the star. Outside the block, not all three
+pairs of the triple can cross the chosen bipartition. Distinct
+stars share at most one point. Add four new centres $X$ and all
+triples meeting $X$.
+
+The expected loss of original internal triples is $12w\mu$
+before adding the $2w$ star triples. The cross-block deletions
+cost at most $\mu w(w-10)$ in expectation. Restriction to a random
+$w$-set gives $T_{w+4}\le\mu N_{w+4}$. Moreover
+$\mu\le (2w-3)/(3w-6)$. Indeed, in the original system the sum of
+the three pair degrees on a triple is at most $2w-3$, since every
+outside point extends at most two of its pairs. Summing and applying
+Cauchy--Schwarz gives $9T_w^2/\binom w2\le(2w-3)T_w$.
+Thus some labelling achieves
+\[
+ |\HH|-T_{w+4}
+ \ge(1-\mu)(N_{w+4}-N_w)-\mu(w^2+2w)+2w
+ \ge\frac{3w^2-14w-12}{3w-6}.
+\]
+
+At an exterior point $v$, any transversal of at most five points
+in the triple link would contain at least three centres, since
+every pair of centres occurs there with every other exterior point.
+With four centres it must still meet the two disjoint triples
+left by the two stars through $v$. With just three centres it must
+meet every pair on each of those triples, since the omitted centre
+extends each pair in the link. Both are impossible. At a centre
+the other three centres are compulsory, each occurring with every
+exterior pair. In one block alone, all triples of each star remain
+to be met. This takes at least two points per star, each point
+counting for two stars, and hence at least five more points.
+\end{proof}
+
+\section*{Authorship and verification}
+Javi Lopez used OpenAI Codex extensively in the research, development
+and review of the proofs, programming and preparation of this article.
+The displayed arguments and finite checks specify the scope of the
+results. The second proof uses the earlier small packing results
+but does not rely on the five-colour enumeration. The repository
+also contains a Lean~4 proof of Lemma~\ref{five:two} in an abstract
+incidence system, with the small packing bound as a hypothesis.
+It formalises the projection and induction steps of
+Corollary~\ref{five:hered} given their local hypotheses.
+The enumerations and the two main theorems use the written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{az}
+R. Aharoni and S. Zerbib,
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture},
+\emph{Journal of Graph Theory} \textbf{94} (2020), 445--462.
+
+\bibitem{nine}
+J. Lopez, \href{https://github.com/Javilop/erdos-719-link-covers/blob/6929656f4423321bcf5b69bb7e81b2a28060f6a1/nine.pdf}{Packing nine triples and nineteen four-sets},
+Theorem 1 (2026).
+\href{https://github.com/Javilop/erdos-719-link-covers/tree/6929656f4423321bcf5b69bb7e81b2a28060f6a1}{Code and verification material}.
+
+\bibitem{ten}
+J. Lopez, \href{https://github.com/Javilop/erdos-719-twenty-one/blob/d1c9acaa57a057d07856ca05bff1587b2617641f/paper.pdf}{Ten triples after deletion and twenty-one four-sets},
+Theorem 1 (2026).
+\href{https://github.com/Javilop/erdos-719-twenty-one/tree/d1c9acaa57a057d07856ca05bff1587b2617641f}{Code and verification material}.
+
+\bibitem{ty}
+S. Thomassé and A. Yeo,
+\href{https://doi.org/10.1007/s00493-007-2020-3}{Total domination of graphs and small transversals of hypergraphs},
+\emph{Combinatorica} \textbf{27} (2007), 473--487.
+
+\bibitem{viz}
+V. G. Vizing, On an estimate of the chromatic class of a $p$-graph,
+\emph{Diskret. Analiz} \textbf{3} (1964), 25--30.
+\end{thebibliography}
+\end{document}

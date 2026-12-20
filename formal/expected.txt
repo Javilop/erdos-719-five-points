@@ -1,0 +1,4 @@
+'FivePoints.twoSuccessive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FivePoints.leftoverResidue' does not depend on any axioms
+'FivePoints.byResidues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FivePoints.liftProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
