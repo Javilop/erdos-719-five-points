@@ -46,6 +46,10 @@ bash ci/formal.sh
 
 This checks the exact axiom report, replays the module in a fresh kernel and checks that altered statements fail. It needs no Mathlib. The public workflow runs this and the two finite checks in separate jobs. To verify the file list use `sha256sum --check SHA256SUMS` or `shasum -a 256 -c SHA256SUMS`. To compile the paper with Tectonic use `tectonic -X compile paper.tex`.
 
+### Link lifting and expansion
+
+The [Lean 4.36 link proof](formal-links/README.md) derives the strict list inequalities and double occurrence on tight stars in Section 2 directly from a triple family with a point transversal and no weak reduction. It is independent of the earlier Lean 4.33.1 proof. The [link checks](.github/workflows/links.yml) build from source, replay the kernel and test altered statements.
+
 ### Authorship and reuse
 
-Javi Lopez used OpenAI Codex extensively for research, proof development, review, programming and writing. Original code is under [MIT](LICENSE). The article, explanatory material and certificate are under [CC BY 4.0](LICENSE-DATA) where applicable. Please identify the exact revision when citing a computational check.
+Javi Lopez used OpenAI Codex extensively for research, proof development, review, programming and writing. Code in [formal-links](formal-links/) is licensed under [Apache 2.0](formal-links/LICENSE-APACHE). The remaining original code is under [MIT](LICENSE). The article, explanatory material and certificate are under [CC BY 4.0](LICENSE-DATA) where applicable. Please identify the exact revision when citing a computational check.

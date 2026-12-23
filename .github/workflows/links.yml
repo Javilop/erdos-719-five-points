@@ -1,0 +1,38 @@
+name: Check matching payments in links
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'formal-links/**'
+      - '.github/workflows/links.yml'
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      LEAN_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: sha256sum --check SHA256SUMS
+      - run: bash formal-links/ci/install-lean.sh
+      - name: Build, check the source and replay the compiled proof
+        working-directory: formal-links
+        run: |
+          set -euo pipefail
+          lean --version | grep -F 'version 4.36.0'
+          lake exe cache get Mathlib.Data.Finset.Card Mathlib.Combinatorics.Hall.Finite
+          mkdir -p logs
+          lake build 2>&1 | tee logs/build.txt
+          bash ci/check.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: lean-links
+          path: formal-links/logs/*.txt
+          if-no-files-found: warn
