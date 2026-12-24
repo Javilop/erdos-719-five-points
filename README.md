@@ -32,6 +32,8 @@ Expected counts include 102,400 single-star tests, 6,017 survivors, 175 profiles
 
 ### Lean 4
 
+[Why the second packing is covered](CHECKING.md) explains the two assignments in Section 3 and several steps in the written arguments. [Payments.lean](formal/Payments.lean) checks that the omission tests cover the second packing itself and every surviving triple touching it. It also proves the mask condition used in the search. [The test driver](ci/payments.py) checks 30,752 mask triples and four changed conditions. These checks are included in the command below.
+
 [Two.lean](formal/Two.lean) encodes rows and labels by an arbitrary incidence relation. For triples use the relation “the pair belongs to the triple”. For four-sets use “the triple belongs to the four-set”.
 
 * `FivePoints.twoSuccessive` proves Lemma 4, including extendibility and the obstruction in the residual family, assuming the small packing bound and the stated hypotheses.

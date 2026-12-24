@@ -34,3 +34,4 @@ for old, new in [
     print("Rejected altered statement", new)
 PY
 )
+python3 -B ci/payments.py
