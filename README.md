@@ -30,6 +30,8 @@ The driver accepts `CXX` and `CXXFLAGS`. It builds [the C++ checker](verify.cpp)
 
 Expected counts include 102,400 single-star tests, 6,017 survivors, 175 profiles, 4,232 endpoint inequalities and 1,660 strict profile inequalities. The minimum margin per unit of degree in the last test is 91/100,000. The programs use different symmetry reductions for nonadjacent pairs. Section 5.1 explains the counts. Neither program calls an optimiser.
 
+A [separate verification guide](VERIFICATION-GUIDE-6tb3g3.md) checks Sections 2–6 line by line, explains why every case reaches the enumeration and the certificate, and records an independent rerun of the two-root tests.
+
 ### Lean 4
 
 [Why the second packing is covered](CHECKING.md) explains the two assignments in Section 3 and several steps in the written arguments. [Payments.lean](formal/Payments.lean) checks that the omission tests cover the second packing itself and every surviving triple touching it. It also proves the mask condition used in the search. [The test driver](ci/payments.py) checks 30,752 mask triples and four changed conditions. These checks are included in the command below.
