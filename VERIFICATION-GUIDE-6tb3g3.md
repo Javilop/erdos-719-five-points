@@ -23,7 +23,7 @@ This guide checks both items at the head. Line numbers refer to `paper.tex` (ide
   - Two of the written steps are now Lean theorems. The strict-expansion and tight-star facts of §2 are `starLists` and `strictExpansion` (LinkGeometry). The closed-neighbourhood payment of §3 is `closed_paid` (Payments). We matched both statements and rebuilt them locally.
 - **Theorem 5, Section 6: no false step.** Lemmas 6–10 are proved and used within their hypotheses. Four places are terse (T5-a, T5-d, T5-e, F4). CHECKING.md now covers three of them.
 - **The two-root enumeration, now fully rerun by our own code.**
-  - Nonadjacent roots: (3,3), (3,4) and, new today, all 13,983,000 pairs of degree (4,4). Our totals, 14,820,060 pairs and 16,128 fallback failures, equal the C++ program's "nonadjacent pairs" and "exceptions" exactly.
+  - Nonadjacent roots: (3,3), (3,4) and, new on 25 December, all 13,983,000 pairs of degree (4,4). Our totals, 14,820,060 pairs and 16,128 fallback failures, equal the C++ program's "nonadjacent pairs" and "exceptions" exactly.
   - Adjacent roots: every degree class, including 2,809,208 pairs of degree (4,4).
   - 0 violations of items 1, 3 or 4.
 - **Inputs.** Both theorems use [nine, Thm 1] (τ ≤ 2ν for ν ≤ 9) and [ten, Thm 1] (the ν = 10 deletion result) as black boxes. The quantifiers match at every call site. These inputs are PARTIAL at EPAD (xhqdnr, u3qaa6), so both theorems are conditional on them.
@@ -132,7 +132,7 @@ Our own scripts (named below) are not part of this repository. Python runs with 
 | Nonadjacent (3,4) | 829,500 | 0 failures |
 | **Nonadjacent (4,4), new** | **13,983,000** | 13,978,532 resolved by the quick test; 4,468 need the subset search (71,488 subset tests); **16,128 fallback failures, all with ≥ 2 witnesses; 0 violations** |
 | Adjacent (2,2), (2,3), (2,4), (3,3), (3,4) | 1 / 50 / 4,591 / 963 / 99,137 | Items 1, 3, 4: 0 failures |
-| Adjacent (4,4) | 2,809,208 | Item 1: 1,516,923 tests. Item 3: 2,373,387 tests, 2,016 fallback failures, all with a witness. Item 4: 1,716,162 tests, no fallback failure. 0 violations. |
+| Adjacent (4,4), two runs (10 and 5 shards) with identical totals | 2,809,208 | Item 1: 1,516,923 tests. Item 3: 2,373,387 tests, 2,016 fallback failures, all with a witness. Item 4: 1,716,162 tests, no fallback failure. 0 violations. |
 
 The nonadjacent totals, 7,560 + 829,500 + 13,983,000 = 14,820,060 pairs and 16,128 failures, equal the C++ program's "nonadjacent pairs" and "exceptions" **exactly**. The two codes share no line.
 
