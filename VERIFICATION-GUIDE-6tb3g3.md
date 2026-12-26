@@ -1,11 +1,13 @@
 # Five points: checking the written core of Theorem 1 (Sections 2–5) and Theorem 5 (Section 6)
 
-Repository `Javilop/erdos-719-five-points`. Reviewed commit `09bb601b8e7363afd62d5fd93546706fcd8ee24c` (20 Dec, run 50567040484). Current head `00ea18a421f8bf895b5bc0346ab63b72fb17a24a` (24 Dec, run 51615962336, green). Between the two:
+Repository `Javilop/erdos-719-five-points`. Reviewed commit `09bb601b8e7363afd62d5fd93546706fcd8ee24c` (20 Dec, run 50567040484). Guide baseline `00ea18a421f8bf895b5bc0346ab63b72fb17a24a` (24 Dec, run 51615962336, green). Between the two:
 
 - `1feddd4` (23 Dec) adds `formal-links/LinkGeometry.lean`: a Lean 4.36 proof, with Mathlib, of the link lemmas shared with fzpt5t and 4zz7qr (run 51210038590, green).
 - `00ea18a` (24 Dec) adds `CHECKING.md`, `formal/Payments.lean` and `ci/payments.py`. These prove that the two-assignment test of §3 covers the closed neighbourhood of the second packing.
 
-`paper.tex`, `verify.cpp`, `five-any.js` and `certificate.txt` are **unchanged** since `09bb601`. EPAD row [6tb3g3](https://erdosproblemaday.com/submission/6tb3g3). The page was fetched on 25 Dec at 12:54 UTC; it shows no update after the review.
+`paper.tex`, `verify.cpp`, `five-any.js` and `certificate.txt` are **unchanged** since `09bb601`. EPAD row [6tb3g3](https://erdosproblemaday.com/submission/6tb3g3). The original guide used the page as fetched on 25 December.
+
+**Reproducibility supplement.** In its 26 December update EPAD reported rebuilding the Lean files and left the guide's independent two-root enumeration unrerun. The nonadjacent part can now be checked with `python3 -I -B ci/nonadjacent.py --stars`. See [the replay and count reconciliation](NONADJACENT.md). The dependencies at nine and ten remain separate inputs.
 
 **The 20 December review (UNVERIFIED).** It reran the finite part of Theorem 1 with its own controls and checked Corollaries 2–3 given Theorem 1. It lists as not checked:
 
@@ -14,7 +16,7 @@ Repository `Javilop/erdos-719-five-points`. Reviewed commit `09bb601b8e7363afd62
 
 It adds that both rest on "the bound through nine (xhqdnr, 6929656, PARTIAL) and the deletion result at ten (u3qaa6, d1c9aca, PARTIAL)".
 
-This guide checks both items at the head. Line numbers refer to `paper.tex` (identical at `09bb601` and `00ea18a`).
+This guide checks both items at the guide baseline. Line numbers refer to `paper.tex` (identical at `09bb601` and `00ea18a`).
 
 **Summary of what we found:**
 - **Theorem 1, Sections 2–5: no false step and no missing case.**
@@ -109,7 +111,7 @@ What `closed_paid` does not cover, all written (CHECKING.md, "From two assignmen
 
 ## 5. Independent checks run on 25 December 2026
 
-Our own scripts (named below) are not part of this repository. Python runs with `-I`. All our code is written from the paper's text, not from the repository's programs.
+The individual Python scripts named below belong to the historical run. The separate [standalone replay](ci/nonadjacent.py) now reproduces the single-star profile filter and the nonadjacent part of §5.3. It reconstructs both quick-test conventions in memory. The other historical checks remain outside this replay.
 
 **5.1 The repository's own checks (00ea18a).** `verify.py` (read before running), with the local SDK passed in `CXXFLAGS`, took 16 s. Both implementations passed, and all ten damaged certificates were rejected.
 - C++ figures: 102,400 graphs, 6,017 retained, 175 profiles; 126 soft singles; 14,820,060 nonadjacent pairs (5,476 fallback, 16,128 exceptions); the adjacent counts of the table at L400–411; 4,232 edge inequalities; 1,660 stars; margin 91/100,000.
@@ -134,7 +136,7 @@ Our own scripts (named below) are not part of this repository. Python runs with 
 | Adjacent (2,2), (2,3), (2,4), (3,3), (3,4) | 1 / 50 / 4,591 / 963 / 99,137 | Items 1, 3, 4: 0 failures |
 | Adjacent (4,4), two runs (10 and 5 shards) with identical totals | 2,809,208 | Item 1: 1,516,923 tests. Item 3: 2,373,387 tests, 2,016 fallback failures, all with a witness. Item 4: 1,716,162 tests, no fallback failure. 0 violations. |
 
-The nonadjacent totals, 7,560 + 829,500 + 13,983,000 = 14,820,060 pairs and 16,128 failures, equal the C++ program's "nonadjacent pairs" and "exceptions" **exactly**. The two codes share no line.
+The nonadjacent totals, 7,560 + 829,500 + 13,983,000 = 14,820,060 pairs and 16,128 failures, equal the C++ program's "nonadjacent pairs" and "exceptions" **exactly**. The C++ quick test also requires different choices at aligned slots with identical two-element lists. These slots cannot be identified. Dropping that constraint resolves 1,008 more pairs immediately. The [breakdown](NONADJACENT.md) accounts for all 8,032 extra C++ subset tests. Of the 16,128 full failures, 16,064 have two witnesses and 64 have three.
 
 **5.4 Independent samplers.** `roots3.py` and `roots4.py` were written separately from both the programs and §5.3, with random labelled pairs and random identifications.
 - 78,777 configurations in total;
@@ -181,7 +183,7 @@ Corollary 11 (L1379ff., the separating examples above the Turán number) was ski
 - **Sections 2–5 cover every case of Theorem 1.** Yes.
   - The written reduction leads exactly to the enumerated objects (§4).
   - The only steps of §2 that were hand-only are now Lean theorems (`starLists`, `strictExpansion`), and so is the closed-neighbourhood payment of §3 (`closed_paid`).
-  - The two-root enumeration has now been rerun exhaustively by code that shares nothing with the repository's programs. Its totals agree with the C++ program to the unit.
+  - The historical two-root check used Python code independent of C++ and JavaScript. The nonadjacent pair and exception counts agree exactly with C++.
 - **Theorem 5.** No false step in §6.
 
 **What needs attention:**
@@ -194,4 +196,4 @@ Corollary 11 (L1379ff., the separating examples above the Turán number) was ski
 
 ---
 
-Prepared on 25 December 2026 with assistance from Anthropic's Claude.
+Prepared on 25 December 2026 with assistance from Anthropic's Claude. Standalone replay and reproducibility update with assistance from OpenAI Codex.

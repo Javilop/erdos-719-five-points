@@ -32,6 +32,16 @@ Expected counts include 102,400 single-star tests, 6,017 survivors, 175 profiles
 
 A [separate verification guide](VERIFICATION-GUIDE-6tb3g3.md) checks Sections 2–6 line by line, explains why every case reaches the enumeration and the certificate, and records an independent rerun of the two-root tests.
 
+### Nonadjacent roots in Section 3
+
+For the additional [Python replay](ci/nonadjacent.py), use Python 3.10 or later with its standard library.
+
+```sh
+python3 -I -B ci/nonadjacent.py --stars
+```
+
+[The counting notes](NONADJACENT.md) explain why two quick tests send different numbers of pairs to the full search. Both give 14,820,060 nonadjacent pairs and 16,128 failed assignments with the required witnesses. This separate command is outside the workflow.
+
 ### Lean 4
 
 [Why the second packing is covered](CHECKING.md) explains the two assignments in Section 3 and several steps in the written arguments. [Payments.lean](formal/Payments.lean) checks that the omission tests cover the second packing itself and every surviving triple touching it. It also proves the mask condition used in the search. [The test driver](ci/payments.py) checks 30,752 mask triples and four changed conditions. These checks are included in the command below.
